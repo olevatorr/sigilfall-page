@@ -1,0 +1,89 @@
+@font-face { font-family: "Sigil Mincho"; src: url("mincho.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Sigil Capitals"; src: url("cinzel.woff2") format("woff2"); font-display: swap; }
+
+:root {
+  --dusk: #17233f;
+  --night: #0f1830;
+  --tide: #2a3b63;
+  --lamp: #ffb45e;
+  --ivory: #f6efe1;
+  --mist: #b4bfd6;
+  --display: "Sigil Mincho", "Songti TC", "Hiragino Mincho ProN", serif;
+  --text: -apple-system, "PingFang TC", "Noto Sans TC", "Hiragino Sans", "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+:lang(en) { --display: "Sigil Capitals", "Palatino", serif; }
+:lang(ja) { --text: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+
+* { box-sizing: border-box; }
+html { background: var(--dusk); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ivory); font: 400 1.0625rem/1.85 var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+a { color: var(--lamp); text-underline-offset: 0.25em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; border-radius: 4px; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.35; text-wrap: balance; }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.25rem clamp(1.25rem, 5vw, 4rem); position: relative; z-index: 2; }
+.bar .home { font: 400 1.6rem/1.2 "Sigil Capitals", serif; color: var(--ivory); text-decoration: none; }
+.bar .home:hover { color: var(--lamp); }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.bar nav a, .foot a { color: var(--ivory); text-decoration: none; display: inline-block; padding: 0.4rem 0; }
+.bar nav a:hover, .foot a:hover { color: var(--lamp); }
+.bar nav a[aria-current] { color: var(--lamp); }
+
+.stage { position: relative; isolation: isolate; overflow: hidden; margin-top: -5rem; padding: 6.5rem clamp(1.25rem, 5vw, 4rem) 3rem; min-height: min(100vh, 56rem); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; background: radial-gradient(ellipse at 38% 48%, var(--tide), var(--dusk) 45%, var(--night)); }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("released.webp") 50% 30% / cover; opacity: 0; transition: opacity 1.4s ease-out; }
+.stage.released::before { opacity: 1; }
+.stage::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; z-index: -1; background: linear-gradient(transparent, var(--dusk)); }
+.circle { justify-self: center; width: min(100%, 36rem, 72vh); touch-action: none; cursor: crosshair; display: block; user-select: none; -webkit-user-select: none; }
+.circle .rune, .circle .ring { fill: none; stroke: var(--mist); stroke-width: 1.4; opacity: 0.55; transition: opacity 0.8s, stroke 0.8s; }
+.circle .guide { fill: none; stroke: var(--mist); stroke-width: 2; opacity: 0.5; stroke-linejoin: round; }
+.circle .ink { fill: none; stroke: var(--lamp); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 7px var(--lamp)); }
+.circle .tip { fill: var(--ivory); filter: drop-shadow(0 0 10px var(--lamp)); }
+.stage:not(.touched) .tip { animation: breathe 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.circle:focus { outline: none; }
+.circle:focus-visible .ring, .touched .ring, .touched .rune { stroke: var(--lamp); opacity: 1; }
+.released .circle { cursor: default; opacity: 0; transition: opacity 1s 0.5s; }
+@keyframes breathe { 50% { transform: scale(1.7); } }
+
+.title { margin: 0; font-size: clamp(2.6rem, 7.6vh, 4.6rem); line-height: 1.3; text-shadow: 0 0 30px var(--night), 0 0 14px var(--night), 0 0 5px var(--night); }
+:lang(zh-Hant) .title, :lang(ja) .title { writing-mode: vertical-rl; letter-spacing: 0.1em; max-height: 36rem; }
+:lang(en) .title { max-width: 9.5ch; font-size: clamp(2.2rem, 4.6vw, 4rem); }
+.spoken { grid-column: 1 / -1; margin: 0; text-align: center; min-height: 3.4rem; text-shadow: 0 0 10px var(--night); }
+.spoken b { display: block; font: 400 1.7rem/1.4 var(--display); }
+
+.film { padding: 3rem clamp(1.25rem, 5vw, 4rem); max-width: 78rem; margin: 0 auto; }
+.film video { width: 100%; display: block; background: #000; aspect-ratio: 1280 / 590; }
+.telling { max-width: 78rem; margin: 0 auto; padding: 1rem clamp(1.25rem, 5vw, 4rem) 5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 7vw, 7rem); align-items: start; }
+.telling h2 { font-size: clamp(1.7rem, 3.6vw, 2.7rem); margin: 0; }
+.telling p { margin: 0 0 1.2rem; max-width: 36em; }
+
+.page { width: 100%; max-width: 46rem; margin: 0 auto; padding: 2.5rem clamp(1.25rem, 5vw, 2rem) 6rem; }
+.page h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 1rem; }
+.page h2 { font-size: 1.45rem; margin: 2.8rem 0 0.6rem; }
+.page p, .page ul { margin: 0 0 1rem; }
+.page ul { padding-left: 1.3em; }
+.page li::marker { color: var(--lamp); }
+.page .answer { font-size: 1.25rem; line-height: 1.7; }
+.page .when { color: var(--mist); }
+.page dl { margin: 0; }
+.page dt { font-weight: 600; margin-top: 1.6rem; }
+.page dd { margin: 0.2rem 0 0; }
+.mail { font-size: 1.35rem; }
+
+.foot { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem clamp(1.25rem, 5vw, 4rem); background: var(--night); color: var(--mist); }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+
+@media (max-width: 46rem) {
+  .bar .home { font-size: 1.35rem; }
+  .bar nav { gap: 0 1.1rem; font-size: 0.95rem; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 1rem; padding-top: 8rem; margin-top: -7.5rem; min-height: 0; }
+  .title, :lang(zh-Hant) .title, :lang(ja) .title, :lang(en) .title { writing-mode: horizontal-tb; font-size: 2.2rem; letter-spacing: 0.02em; text-align: center; max-width: none; order: -1; }
+  .telling { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
